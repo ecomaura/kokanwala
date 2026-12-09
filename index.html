@@ -366,6 +366,7 @@
 
         /* hero: left aligned, bottom anchored */
         .hero { align-items: flex-end; text-align: left; padding-top: 140px; padding-bottom: 130px; }
+        .hero { height: auto; min-height: max(100vh, 600px); min-height: max(100svh, 600px); }
         .hero-content { max-width: 1440px; width: 100%; margin: 0 auto; padding: 0; }
         .hero .h1 { font-size: clamp(2.5rem, 5.4vw, 4.6rem); max-width: none; line-height: 1.05; }
         .hero .h1::after { display: none; }
@@ -485,7 +486,13 @@
             .cta-inner { flex-direction: column; align-items: flex-start; }
         }
         @media (max-width: 768px) {
-            .hero { padding-bottom: 90px; }
+            .hero { padding-top: 130px; padding-bottom: 90px; }
+            .hero .h1 { font-size: 2.2rem; }
+            .hero-trust { font-size: .85rem; letter-spacing: .5px; margin-bottom: 1rem; }
+            .hero-sub { font-size: 1rem; }
+            .hero-pills { margin-top: 1.5rem; }
+            header:not(.scrolled) { background: linear-gradient(rgba(20, 53, 42, 0.92), rgba(20, 53, 42, 0)); padding-bottom: 36px; }
+            .light-top header { background: var(--c-white); padding-bottom: 15px; }
             .process-steps { grid-template-columns: 1fr; gap: 0; }
             .step { flex-direction: row; gap: 1.2rem; padding-bottom: 1.8rem; }
             .step:not(:last-child)::after { top: 54px; bottom: 0; left: 26px; right: auto; border-top: 0; border-left: 2px dashed var(--c-mango); }
