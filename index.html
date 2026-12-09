@@ -347,6 +347,155 @@
             .hero-btns .btn { width: 100%; }
             .prop-actions { grid-template-columns: 1fr; }
         }
+
+        /* ================= LAYOUT V2: section redesigns ================= */
+        /* header */
+        .nav-link { position: relative; }
+        .nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--c-mango); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+        .nav-link:hover::after { transform: scaleX(1); }
+        .light-top header { background: var(--c-white); box-shadow: var(--shadow-sm); padding: 15px 5%; }
+        .light-top header .nav-link, .light-top header .logo-text { color: var(--c-forest); }
+        .light-top header .logo-sub { color: var(--c-leaf); }
+        .light-top header .hamburger span { background: var(--c-forest); }
+
+        /* section headings: left aligned */
+        .section-header { text-align: left; margin: 0 0 3rem; max-width: 720px; }
+        .h2::after { content: ''; display: block; width: 56px; height: 4px; border-radius: 4px; background: var(--c-mango); margin-top: 14px; }
+        .bg-forest .h2::after, .cta-band .h2::after { background: var(--c-mango); }
+        .text-center .btn { margin-top: 0; }
+
+        /* hero: left aligned, bottom anchored */
+        .hero { align-items: flex-end; text-align: left; padding-top: 140px; padding-bottom: 130px; }
+        .hero-content { max-width: 1440px; width: 100%; margin: 0 auto; padding: 0; }
+        .hero .h1 { font-size: clamp(2.5rem, 5.4vw, 4.6rem); max-width: none; line-height: 1.05; }
+        .hero .h1::after { display: none; }
+        .hero-sub { margin-left: 0; margin-right: 0; font-size: 1.15rem; }
+        .hero-btns { justify-content: flex-start; }
+        .hero-pills { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 2rem; }
+        .hero-pills span { color: #CFE0D4; font-size: .9rem; margin-right: 6px; }
+        .hero-pills button { color: var(--c-white); border: 1.5px solid rgba(255,255,255,.45); padding: 8px 18px; border-radius: 999px; font-size: .9rem; font-weight: 500; }
+        .hero-pills button:hover { background: var(--c-mango); border-color: var(--c-mango); color: var(--c-forest); }
+
+        /* search bar: solid green panel */
+        .search-bar-wrapper { background: var(--c-forest); border: 1px solid rgba(255,255,255,.14); }
+        .search-bar-wrapper .search-field label { color: #CFE0D4; }
+        .search-bar-wrapper .btn-forest { background: var(--c-mango); color: var(--c-forest); }
+        .search-bar-wrapper .btn-forest:hover { background: var(--c-mango-hover); }
+        .search-bar-wrapper .btn-outline { border-color: rgba(255,255,255,.6); color: var(--c-white); }
+        .search-bar-wrapper .btn-outline:hover { background: var(--c-white); color: var(--c-forest); }
+
+        /* home about: arch image */
+        #home-about .split-image img { width: 100%; height: 480px; object-fit: cover; border-radius: 220px 220px var(--border-radius) var(--border-radius); box-shadow: none; }
+        #home-about .split-image::before { display: none; }
+
+        /* split images with offset frame */
+        .split-image { position: relative; }
+        .split-image::before { content: ''; position: absolute; inset: 16px -14px -14px 16px; border: 3px solid var(--c-mango); border-radius: var(--border-radius); z-index: 0; }
+        .split-image img { position: relative; z-index: 1; }
+
+        /* why: sticky intro + rows */
+        .why-layout { display: grid; grid-template-columns: 1fr 1.5fr; gap: 5rem; align-items: start; }
+        .why-intro { position: sticky; top: 110px; }
+        .why-intro p { margin-bottom: 1.8rem; }
+        .why-row { display: flex; gap: 1.4rem; padding: 1.6rem 0; border-bottom: 1.5px solid var(--c-light-gray); }
+        .why-row:first-child { padding-top: 0; }
+        .why-ico { flex: none; width: 54px; height: 54px; border-radius: 16px; background: var(--c-offwhite); display: grid; place-items: center; font-size: 1.5rem; }
+        .why-row .h3 { font-size: 1.2rem; margin-bottom: .3rem; }
+        .why-row p { margin: 0; }
+
+        /* property cards */
+        .prop-card { border-radius: 20px; border: 1.5px solid var(--c-light-gray); box-shadow: none; transition: var(--transition); }
+        .prop-card:hover { border-color: var(--c-leaf); transform: translateY(-4px); box-shadow: var(--shadow-md); }
+        .prop-img-wrap { display: block; height: 250px; }
+        .prop-img-foot { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 8px; padding: 40px 14px 14px; background: linear-gradient(to top, rgba(20,53,42,.9), rgba(20,53,42,0)); }
+        .prop-img-foot span { background: rgba(255,255,255,.95); color: var(--c-forest); font-size: .8rem; font-weight: 600; padding: 4px 12px; border-radius: 999px; }
+        .prop-img-foot .chip-area { background: var(--c-mango); }
+        .prop-content { padding: 1.4rem 1.5rem 1.5rem; }
+        .prop-title { font-size: 1.3rem; }
+        .prop-loc { margin-bottom: 1.2rem; }
+        .prop-bottom { margin-top: auto; padding-top: 1.1rem; border-top: 1.5px dashed var(--c-light-gray); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .prop-price { font-size: 1.15rem; font-weight: 700; margin: 0; color: var(--c-leaf); }
+        .prop-actions { display: flex; gap: 8px; margin: 0; }
+        .prop-actions .btn { padding: 9px 18px; }
+
+        /* how it works: horizontal path */
+        .process-steps { max-width: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem; }
+        .step { flex-direction: column; gap: 1.1rem; margin: 0; }
+        .step-num { width: 54px; height: 54px; min-width: 0; border-radius: 50%; background: var(--c-forest); color: var(--c-mango); display: grid; place-items: center; font-size: 1.2rem; position: relative; z-index: 1; }
+        .step:not(:last-child)::after { content: ''; position: absolute; top: 27px; left: 66px; right: -1.5rem; border-top: 2px dashed var(--c-mango); opacity: .7; }
+        .step-content h3 { font-size: 1.1rem; }
+        .step-content p { font-size: .92rem; }
+
+        /* trust band */
+        .bg-forest .split-image::before { border-color: var(--c-mango); }
+
+        /* CTA band */
+        .cta-band { background: var(--c-mango); padding: 3.5rem 5%; }
+        .cta-inner { display: flex; justify-content: space-between; align-items: center; gap: 2rem; max-width: 1440px; }
+        .cta-band .h2 { color: var(--c-forest); margin-bottom: .5rem; }
+        .cta-band .h2::after { background: var(--c-forest); }
+        .cta-band p { color: var(--c-forest); margin: 0; max-width: 560px; }
+        .cta-band .btn-forest { flex: none; padding: 16px 34px; }
+        .cta-band .btn-forest:hover { background: var(--c-white); color: var(--c-forest); }
+
+        /* page banners (About, Services, Locations, Contact, Land list) */
+        section.bg-offwhite:has(> .container.section-header),
+        #view-properties > section:first-child { background: var(--c-forest); }
+        section.bg-offwhite:has(> .container.section-header) { padding-top: 9rem !important; padding-bottom: 3.5rem; }
+        #view-properties > section:first-child { padding-top: 8rem !important; padding-bottom: 3rem !important; }
+        section.bg-offwhite > .container.section-header { max-width: 1280px; margin: 0 auto; }
+        section.bg-offwhite > .container.section-header .h1 { color: var(--c-white) !important; margin-bottom: .6rem; }
+        section.bg-offwhite > .container.section-header p { color: #CFE0D4; margin: 0; }
+        #view-properties > section:first-child .h2 { color: var(--c-white) !important; }
+        #view-properties > section:first-child .h2::after { display: none; }
+
+        /* services: 2-col rows with bar */
+        #view-services .grid-3 { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+        #view-services .card { text-align: left; border: 1.5px solid var(--c-light-gray); border-left: 6px solid var(--c-mango); border-radius: var(--border-radius); padding: 2rem 2.2rem; }
+        #view-services .card:hover { border-color: var(--c-leaf); border-left-color: var(--c-mango); transform: none; box-shadow: var(--shadow-md); }
+        .card { border-top-width: 1.5px; }
+
+        /* locations: mosaic */
+        .location-grid { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 230px; gap: 1.2rem; }
+        .loc-card { height: auto; border-radius: 20px; }
+        .loc-card:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+        .loc-card:nth-child(6) { grid-column: span 4; }
+        .loc-overlay { padding: 24px; }
+        .loc-title { font-size: 1.5rem; }
+        .loc-card:nth-child(1) .loc-title { font-size: 2.2rem; }
+        .loc-desc { color: var(--c-white); background: rgba(232,163,23,.9); color: var(--c-forest); display: inline-block; align-self: flex-start; padding: 3px 12px; border-radius: 999px; font-weight: 600; }
+
+        /* detail + contact */
+        .pd-sidebar { background: var(--c-white); border: 1.5px solid var(--c-light-gray); box-shadow: var(--shadow-md); border-radius: 20px; }
+        .pd-gallery { border-radius: 20px; }
+        .contact-info-card { border-radius: 20px; border-bottom: 6px solid var(--c-mango); }
+        .modal-content { border-radius: 20px; }
+
+        @media (max-width: 1100px) {
+            .process-steps { grid-template-columns: repeat(3, 1fr); row-gap: 2.5rem; }
+            .step:nth-child(3)::after { display: none; }
+        }
+        @media (max-width: 900px) {
+            .why-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+            .why-intro { position: static; }
+            .location-grid { grid-template-columns: 1fr 1fr; }
+            .loc-card:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+            .loc-card:nth-child(6) { grid-column: span 2; }
+            #view-services .grid-3 { grid-template-columns: 1fr; }
+            .cta-inner { flex-direction: column; align-items: flex-start; }
+        }
+        @media (max-width: 768px) {
+            .hero { padding-bottom: 90px; }
+            .process-steps { grid-template-columns: 1fr; gap: 0; }
+            .step { flex-direction: row; gap: 1.2rem; padding-bottom: 1.8rem; }
+            .step:not(:last-child)::after { top: 54px; bottom: 0; left: 26px; right: auto; border-top: 0; border-left: 2px dashed var(--c-mango); }
+            .step:nth-child(3)::after { display: block; }
+            .location-grid { grid-template-columns: 1fr; grid-auto-rows: 220px; }
+            .loc-card:nth-child(n) { grid-column: auto; grid-row: auto; }
+            #home-about .split-image img { height: 340px; border-radius: 160px 160px var(--border-radius) var(--border-radius); }
+            .light-top header nav ul .nav-link { color: var(--c-white); }
+            .split-image::before { inset: 12px -8px -8px 12px; }
+        }
     </style>
 </head>
 <body>
@@ -390,6 +539,12 @@
                     <div class="hero-btns">
                         <a href="#properties" class="btn btn-primary">Explore Land</a>
                         <button class="btn btn-outline" onclick="openModal('enquiryModal')" style="background: rgba(255,255,255,0.1); border-color: white; color: white;">Talk to a Land Expert</button>
+                    </div>
+                    <div class="hero-pills">
+                        <span>Browse by use</span>
+                        <button onclick="quickType('Farmhouse')">Farmhouse land</button>
+                        <button onclick="quickType('Warehouse')">Warehouse land</button>
+                        <button onclick="quickType('Resort')">Resort land</button>
                     </div>
                 </div>
             </section>
@@ -463,44 +618,41 @@
             </section>
 
             <!-- Why Kokanwala -->
-            <section class="container">
-                <div class="section-header reveal">
-                    <h2 class="h2">Why Choose Kokanwala</h2>
-                    <p>Professional land consultation focusing on your specific requirements.</p>
-                </div>
-                <div class="grid-3 reveal">
-                    <div class="card">
-                        <div class="card-icon">📍</div>
-                        <h3 class="h3">Local Land Expertise</h3>
-                        <p>Deep understanding of local land markets, zoning, and what is permitted on agricultural and NA plots.</p>
+            <section><div class="container why">
+                <div class="why-layout reveal">
+                    <div class="why-intro">
+                        <h2 class="h2">Why Choose Kokanwala</h2>
+                        <p>Professional land consultation focusing on your specific requirements, from first call to registration.</p>
+                        <button class="btn btn-forest" onclick="openModal('enquiryModal')">Talk to a Land Expert</button>
                     </div>
-                    <div class="card">
-                        <div class="card-icon">🎯</div>
-                        <h3 class="h3">Curated Opportunities</h3>
-                        <p>We help customers discover relevant land tailored to a farmhouse, warehouse or resort plan.</p>
-                    </div>
-                    <div class="card">
-                        <div class="card-icon">📋</div>
-                        <h3 class="h3">Requirement-Based Guidance</h3>
-                        <p>Honest recommendations based entirely on your budget, location preferences, and objectives.</p>
-                    </div>
-                    <div class="card">
-                        <div class="card-icon">🚗</div>
-                        <h3 class="h3">Site Visit Assistance</h3>
-                        <p>We coordinate and accompany you on land visits and boundary walks for a seamless experience.</p>
-                    </div>
-                    <div class="card">
-                        <div class="card-icon">💬</div>
-                        <h3 class="h3">Transparent Communication</h3>
-                        <p>Clear, factual information throughout the enquiry and discovery process.</p>
-                    </div>
-                    <div class="card">
-                        <div class="card-icon">🤝</div>
-                        <h3 class="h3">End-to-End Assistance</h3>
-                        <p>Continuous support from your initial enquiry through documents, payment and registration.</p>
+                    <div class="why-list">
+                        <div class="why-row">
+                            <div class="why-ico">📍</div>
+                            <div><h3 class="h3">Local Land Expertise</h3><p>Deep understanding of local land markets, zoning, and what is permitted on agricultural and NA plots.</p></div>
+                        </div>
+                        <div class="why-row">
+                            <div class="why-ico">🎯</div>
+                            <div><h3 class="h3">Curated Opportunities</h3><p>We help customers discover relevant land tailored to a farmhouse, warehouse or resort plan.</p></div>
+                        </div>
+                        <div class="why-row">
+                            <div class="why-ico">📋</div>
+                            <div><h3 class="h3">Requirement-Based Guidance</h3><p>Honest recommendations based entirely on your budget, location preferences, and objectives.</p></div>
+                        </div>
+                        <div class="why-row">
+                            <div class="why-ico">🚗</div>
+                            <div><h3 class="h3">Site Visit Assistance</h3><p>We coordinate and accompany you on land visits and boundary walks for a seamless experience.</p></div>
+                        </div>
+                        <div class="why-row">
+                            <div class="why-ico">💬</div>
+                            <div><h3 class="h3">Transparent Communication</h3><p>Clear, factual information throughout the enquiry and discovery process.</p></div>
+                        </div>
+                        <div class="why-row">
+                            <div class="why-ico">🤝</div>
+                            <div><h3 class="h3">End-to-End Assistance</h3><p>Continuous support from your initial enquiry through documents, payment and registration.</p></div>
+                        </div>
                     </div>
                 </div>
-            </section>
+            </div></section>
 
             <!-- Featured Properties (Dynamic Preview) -->
             <section class="bg-offwhite">
@@ -519,7 +671,7 @@
             </section>
 
             <!-- How It Works -->
-            <section class="container">
+            <section><div class="container">
                 <div class="section-header reveal">
                     <h2 class="h2">How Kokanwala Works</h2>
                     <p>A structured approach to finding your ideal land.</p>
@@ -561,7 +713,7 @@
                         </div>
                     </div>
                 </div>
-            </section>
+            </div></section>
 
             <!-- Trust Section -->
             <section class="bg-forest">
@@ -588,7 +740,7 @@
                     <p>Your Land Search, Backed by Local Expertise.</p>
                 </div>
             </section>
-            <section class="container split-section reveal">
+            <section><div class="container split-section reveal">
                 <div>
                     <h2 class="h2">Who We Are</h2>
                     <p>Kokanwala Real Estate Services is a specialized firm dealing in agricultural and NA land. We operate at the intersection of buyer needs and land opportunities, focusing on better land discovery and informed decisions.</p>
@@ -604,7 +756,7 @@
                 <div class="split-image">
                     <img src="https://images.unsplash.com/photo-1628611225249-6c1165bbdf0f?auto=format&fit=crop&w=800&q=80" alt="Office meeting">
                 </div>
-            </section>
+            </div></section>
         </div>
 
         <!-- ==================== PROPERTIES LIST VIEW ==================== -->
@@ -641,7 +793,7 @@
                 </div>
             </section>
 
-            <section class="container" style="padding-top: 2rem;">
+            <section style="padding-top: 2rem;"><div class="container">
                 <div class="property-grid" id="full-properties-grid">
                     <!-- Injected via JS -->
                 </div>
@@ -650,18 +802,18 @@
                     <p>Talk to our land expert to find exactly what you are looking for.</p>
                     <button class="btn btn-primary" onclick="openModal('enquiryModal')">Contact Expert</button>
                 </div>
-            </section>
+            </div></section>
         </div>
 
         <!-- ==================== PROPERTY DETAIL VIEW ==================== -->
         <div id="view-property-detail" class="page-view">
-            <section class="container" style="padding-top: 2rem;">
+            <section style="padding-top: 2rem;"><div class="container">
                 <a href="#properties" class="btn btn-outline" style="padding: 8px 16px; margin-bottom: 2rem; display: inline-block;">&larr; Back to Land</a>
                 
                 <div id="pd-container">
                     <!-- Detail content injected via JS -->
                 </div>
-            </section>
+            </div></section>
         </div>
 
         <!-- ==================== SERVICES VIEW ==================== -->
@@ -672,7 +824,7 @@
                     <p>Comprehensive real estate services for agricultural and NA land.</p>
                 </div>
             </section>
-            <section class="container reveal">
+            <section><div class="container reveal">
                 <div class="grid-3">
                     <div class="card">
                         <h3 class="h3">Farmhouse Land</h3>
@@ -695,7 +847,7 @@
                         <p>Larger parcels with views, coast or river frontage and permissions suited to resorts and hospitality use.</p>
                     </div>
                 </div>
-            </section>
+            </div></section>
         </div>
 
         <!-- ==================== LOCATIONS VIEW ==================== -->
@@ -706,11 +858,11 @@
                     <p>Explore the areas where we offer agricultural and NA land.</p>
                 </div>
             </section>
-            <section class="container reveal" style="padding-top: 2rem;">
+            <section style="padding-top: 2rem;"><div class="container reveal">
                 <div class="location-grid" id="locations-grid">
                     <!-- Injected via JS -->
                 </div>
-            </section>
+            </div></section>
         </div>
 
         <!-- ==================== CONTACT VIEW ==================== -->
@@ -721,7 +873,7 @@
                     <p>Let's find the right land for you.</p>
                 </div>
             </section>
-            <section class="container contact-grid reveal" style="padding-top: 2rem;">
+            <section style="padding-top: 2rem;"><div class="container contact-grid reveal">
                 <div class="contact-info-card">
                     <h3 class="h3" style="margin-bottom: 2rem;">Kokanwala</h3>
                     <div class="contact-item">
@@ -784,15 +936,17 @@
                         <button type="submit" class="btn btn-primary" style="width: 100%;">Get Land Options</button>
                     </form>
                 </div>
-            </section>
+            </div></section>
         </div>
 
         <!-- CTA SECTION (Shared across views) -->
-        <section class="bg-forest" style="padding: 4rem 5%; text-align: center;">
-            <div class="container reveal">
-                <h2 class="h2">See It Before You Decide</h2>
-                <p style="color: var(--c-offwhite); max-width: 600px; margin: 0 auto 2rem;">Schedule a site visit and walk your shortlisted plots in person. We'll assist you throughout the visit.</p>
-                <button class="btn btn-primary" onclick="openModal('visitModal')">Schedule Site Visit</button>
+        <section class="cta-band">
+            <div class="container cta-inner reveal">
+                <div>
+                    <h2 class="h2">See It Before You Decide</h2>
+                    <p>Schedule a site visit and walk your shortlisted plots in person. We'll assist you throughout the visit.</p>
+                </div>
+                <button class="btn btn-forest" onclick="openModal('visitModal')">Schedule Site Visit</button>
             </div>
         </section>
 
@@ -974,25 +1128,27 @@
         // --- RENDER FUNCTIONS ---
         function createPropertyCard(p) {
             return `
-            <div class="prop-card">
-                <div class="prop-img-wrap">
+            <article class="prop-card">
+                <a class="prop-img-wrap" href="#property-detail?id=${p.id}" aria-label="${p.name} details">
                     <span class="prop-badge">${p.type}</span>
                     <img src="${p.img}" alt="${p.name}">
-                </div>
+                    <div class="prop-img-foot">
+                        <span class="chip-area">${p.area}</span>
+                        <span class="chip-status">${p.config}</span>
+                    </div>
+                </a>
                 <div class="prop-content">
                     <h3 class="prop-title">${p.name}</h3>
                     <div class="prop-loc">📍 ${p.location}</div>
-                    <div class="prop-specs">
-                        <span>📐 ${p.area}</span>
-                        <span>📄 ${p.config}</span>
-                    </div>
-                    <div class="prop-price">${p.price}</div>
-                    <div class="prop-actions">
-                        <a href="#property-detail?id=${p.id}" class="btn btn-outline">Details</a>
-                        <button class="btn btn-primary" onclick="openModal('enquiryModal')">Enquire</button>
+                    <div class="prop-bottom">
+                        <div class="prop-price">${p.price}</div>
+                        <div class="prop-actions">
+                            <a href="#property-detail?id=${p.id}" class="btn btn-outline">Details</a>
+                            <button class="btn btn-primary" onclick="openModal('enquiryModal')">Enquire</button>
+                        </div>
                     </div>
                 </div>
-            </div>`;
+            </article>`;
         }
 
         function renderFeaturedProperties() {
@@ -1125,11 +1281,20 @@
             }, 200);
         }
 
-        // --- ROUTING (SPA Logic) ---
+function quickType(t) {
+            window.location.hash = '#properties';
+            setTimeout(() => {
+                document.getElementById('filter-type').value = t;
+                filterProperties();
+            }, 200);
+        }
+
+                // --- ROUTING (SPA Logic) ---
         function router() {
             const hash = window.location.hash || '#home';
             const route = hash.split('?')[0];
             const queryParams = new URLSearchParams(hash.split('?')[1]);
+            document.body.classList.toggle('light-top', route === '#property-detail');
             
             // Hide all views
             document.querySelectorAll('.page-view').forEach(view => {
