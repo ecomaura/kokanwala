@@ -7,6 +7,7 @@
     <meta name="description" content="Kokanwala Real Estate Services helps you discover, compare and visit verified agricultural and NA land for farmhouses, warehouses and resorts.">
     
     <!-- Open Graph SEO -->
+    <link rel="icon" href="logo.png">
     <meta property="og:title" content="Kokanwala | Agricultural &amp; NA Land for Farmhouses, Warehouses and Resorts">
     <meta property="og:description" content="Verified agricultural and NA land for farmhouses, warehouses and resorts. Expert guidance, curated land and site visit assistance.">
     <meta property="og:type" content="website">
@@ -296,6 +297,9 @@
         .btn-forest:hover { background-color: var(--c-leaf); }
         input, select, textarea { border-radius: 10px; background: var(--c-offwhite); border-width: 1.5px; }
         .logo-text { letter-spacing: -0.5px; font-weight: 800; }
+        .logo-img { height: 48px; width: auto; display: block; background: #fff; border-radius: 10px; padding: 4px 10px; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+        .footer-logo-img { height: 56px; }
+        @media (max-width: 768px) { .logo-img { height: 40px; } }
         .logo-sub { text-transform: none; letter-spacing: 0.5px; font-size: 0.72rem; font-weight: 500; }
         header.scrolled .logo-sub { color: var(--c-leaf); }
         .hero-trust { text-transform: none; letter-spacing: 1px; font-size: 0.95rem; font-weight: 500; }
@@ -512,8 +516,7 @@
     <header id="main-header">
         <div class="nav-container">
             <a href="#home" class="logo">
-                <span class="logo-text">Kokanwala</span>
-                <span class="logo-sub">Real Estate Services</span>
+                <img src="logo.png" alt="Kokanwala.in logo" class="logo-img">
             </a>
             <nav>
                 <ul id="nav-menu">
@@ -987,7 +990,7 @@
     <footer>
         <div class="footer-grid">
             <div class="footer-col">
-                <span class="footer-logo">Kokanwala <span style="font-size: 0.5em; color: var(--c-mango);">Real Estate Services</span></span>
+                <span class="footer-logo"><img src="logo.png" alt="Kokanwala.in logo" class="logo-img footer-logo-img"></span>
                 <p>Your trusted real estate partner for agricultural and NA land, helping you discover the right plot for a farmhouse, warehouse or resort.</p>
             </div>
             <div class="footer-col">
