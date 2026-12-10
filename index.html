@@ -25,12 +25,14 @@
       "image": "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1200&q=80",
       "@id": "",
       "url": "",
-      "telephone": "[Phone Placeholder]",
+      "telephone": "+917021818620",
+      "email": "Kokanwalain@gmail.com",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "[Office Address Placeholder]",
-        "addressLocality": "",
-        "addressRegion": "",
+        "streetAddress": "Shop No. 6, Balaji Heights, Plot No. 7, Sec 31, Kamothe",
+        "addressLocality": "Navi Mumbai",
+        "addressRegion": "Maharashtra",
+        "postalCode": "410209",
         "addressCountry": "IN"
       },
       "description": "Real estate services for agricultural and NA land: farmhouse, warehouse and resort land."
@@ -460,7 +462,6 @@
         .location-grid { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 230px; gap: 1.2rem; }
         .loc-card { height: auto; border-radius: 20px; }
         .loc-card:nth-child(1) { grid-column: span 2; grid-row: span 2; }
-        .loc-card:nth-child(6) { grid-column: span 4; }
         .loc-overlay { padding: 24px; }
         .loc-title { font-size: 1.5rem; }
         .loc-card:nth-child(1) .loc-title { font-size: 2.2rem; }
@@ -552,6 +553,8 @@
                         <button onclick="quickType('Farmhouse')">Farmhouse land</button>
                         <button onclick="quickType('Warehouse')">Warehouse land</button>
                         <button onclick="quickType('Resort')">Resort land</button>
+                        <button onclick="quickType('Residential')">Residential</button>
+                        <button onclick="quickType('Commercial')">Commercial</button>
                     </div>
                 </div>
             </section>
@@ -565,18 +568,25 @@
                             <select id="s-loc">
                                 <option value="">Any Location</option>
                                 <option value="Alibag">Alibag</option>
-                                <option value="Navsari">Navsari</option>
+                                <option value="Dapoli">Dapoli</option>
+                                <option value="Indapur">Indapur</option>
+                                <option value="Kolad">Kolad</option>
                                 <option value="Mangaon">Mangaon</option>
-                                <option value="Valsad">Valsad</option>
+                                <option value="Pali">Pali</option>
+                                <option value="Roha">Roha</option>
+                                <option value="Ratnagiri">Ratnagiri</option>
+                                <option value="Sindhudurg">Sindhudurg</option>
                             </select>
                         </div>
                         <div class="search-field">
-                            <label>Land For</label>
+                            <label>Property Type</label>
                             <select id="s-type">
                                 <option value="">All Types</option>
                                 <option value="Farmhouse">Farmhouse</option>
                                 <option value="Warehouse">Warehouse</option>
                                 <option value="Resort">Resort</option>
+                                <option value="Residential">Residential</option>
+                                <option value="Commercial">Commercial</option>
                             </select>
                         </div>
                         <div class="search-field">
@@ -785,6 +795,8 @@
                                     <option value="Farmhouse">Farmhouse</option>
                                     <option value="Warehouse">Warehouse</option>
                                     <option value="Resort">Resort</option>
+                                    <option value="Residential">Residential</option>
+                                    <option value="Commercial">Commercial</option>
                                 </select>
                             </div>
                             <div class="search-field">
@@ -852,6 +864,10 @@
                     <div class="card">
                         <h3 class="h3">Resort Land</h3>
                         <p>Larger parcels with views, coast or river frontage and permissions suited to resorts and hospitality use.</p>
+                    </div>
+                    <div class="card">
+                        <h3 class="h3">Residential/Commercial Project</h3>
+                        <p>Residential and commercial projects and plots across the Konkan belt, with location, documents and payment guidance from enquiry to registration.</p>
                     </div>
                 </div>
             </div></section>
@@ -923,17 +939,25 @@
                                 <select required>
                                     <option value="">Preferred Location</option>
                                     <option value="Alibag">Alibag</option>
-                                    <option value="Navsari">Navsari</option>
+                                    <option value="Dapoli">Dapoli</option>
+                                    <option value="Indapur">Indapur</option>
+                                    <option value="Kolad">Kolad</option>
                                     <option value="Mangaon">Mangaon</option>
+                                    <option value="Pali">Pali</option>
+                                    <option value="Roha">Roha</option>
+                                    <option value="Ratnagiri">Ratnagiri</option>
+                                    <option value="Sindhudurg">Sindhudurg</option>
                                     <option value="Other">Other</option>
                                 </select>
                             </div>
                             <div class="form-group">
                                 <select required>
-                                    <option value="">Land For</option>
+                                    <option value="">Property Type</option>
                                     <option value="Farmhouse">Farmhouse</option>
                                     <option value="Warehouse">Warehouse</option>
                                     <option value="Resort">Resort</option>
+                                    <option value="Residential">Residential</option>
+                                    <option value="Commercial">Commercial</option>
                                 </select>
                             </div>
                         </div>
@@ -1003,10 +1027,12 @@
                 <div class="form-group"><input type="tel" placeholder="Phone Number" required></div>
                 <div class="form-group">
                     <select required>
-                        <option value="">Land For</option>
+                        <option value="">Property Type</option>
                                     <option value="Farmhouse">Farmhouse</option>
                                     <option value="Warehouse">Warehouse</option>
                                     <option value="Resort">Resort</option>
+                                    <option value="Residential">Residential</option>
+                                    <option value="Commercial">Commercial</option>
                     </select>
                 </div>
                 <div class="form-group"><textarea rows="3" placeholder="Requirements (Budget, Location, Area, etc.)"></textarea></div>
@@ -1049,27 +1075,30 @@
     <div class="mobile-bottom-bar">
         <a href="#" id="m-call" class="m-btn" style="color: var(--c-forest);">&#9990; Call</a>
         <a href="#" id="m-wa" class="m-btn" style="color: #25D366;">WhatsApp</a>
-        <a href="#" class="m-btn" style="background: var(--c-forest); color: var(--c-white);" onclick="openModal('enquiryModal')">Enquire</a>
+        <a href="#" id="m-enquire" class="m-btn" style="background: var(--c-forest); color: var(--c-white);">Enquire</a>
     </div>
 
     <!-- JAVASCRIPT -->
     <script>
         // --- DATA CONFIGURATION ---
         const configData = {
-            phone: "+91-9876543210", // Editable Placeholder
-            whatsapp: "919876543210", // Editable Placeholder (without +)
-            email: "info@example.com", // Editable Placeholder
-            address: "[Office Address Placeholder]", // Editable Placeholder
+            phone: "+91 70218 18620",
+            whatsapp: "917021818620", // without +
+            email: "Kokanwalain@gmail.com",
+            address: "Shop No. 6, Balaji Heights, Plot No. 7, Sec 31, Kamothe, Navi Mumbai - 410209",
             workingHours: "Mon - Sun: 10:00 AM - 7:00 PM"
         };
 
         const locationsData = [
             { name: "Alibag", desc: "Farmhouse & Resort Land", img: "https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=600&q=80" },
-            { name: "Murud", desc: "Coastal Resort Plots", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" },
-            { name: "Navsari", desc: "Highway Warehouse Land", img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80" },
-            { name: "Valsad", desc: "Agricultural Farmland", img: "https://images.unsplash.com/photo-1479839672679-a46483c0e7c8?auto=format&fit=crop&w=600&q=80" },
-            { name: "Palghar", desc: "Industrial Belt NA Land", img: "https://images.unsplash.com/photo-1504307651254-35680f356f90?auto=format&fit=crop&w=600&q=80" },
-            { name: "Mangaon", desc: "Riverside Resort Land", img: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=600&q=80" }
+            { name: "Dapoli", desc: "Coastal Farmhouse & Resort Land", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" },
+            { name: "Indapur", desc: "Farmhouse & Warehouse Land", img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80" },
+            { name: "Kolad", desc: "Resort & Riverside Land", img: "https://images.unsplash.com/photo-1479839672679-a46483c0e7c8?auto=format&fit=crop&w=600&q=80" },
+            { name: "Mangaon", desc: "Riverside Resort Land", img: "https://images.unsplash.com/photo-1504307651254-35680f356f90?auto=format&fit=crop&w=600&q=80" },
+            { name: "Pali", desc: "Warehouse & Farmhouse Land", img: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=600&q=80" },
+            { name: "Roha", desc: "Warehouse & Industrial Land", img: "https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=600&q=80" },
+            { name: "Ratnagiri", desc: "Coastal Farmhouse Land", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" },
+            { name: "Sindhudurg", desc: "Coastal Resort Land", img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80" }
         ];
 
         const propertiesData = [
@@ -1081,7 +1110,7 @@
                 desc: "Gently sloping agricultural plot with mature trees and a bore well. Suitable for a farmhouse and a small farm stay."
             },
             {
-                id: 2, name: "[Land Name Placeholder B]", location: "Navsari", type: "Warehouse", config: "NA Land", area: "1.2 Acres",
+                id: 2, name: "[Land Name Placeholder B]", location: "Kolad", type: "Warehouse", config: "NA Land", area: "1.2 Acres",
                 price: "₹ 4.2 Cr onwards", access: "Highway frontage, 40 ft", seller: "[Owner B]", survey: "Survey No. XXX",
                 img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80",
                 imgs: ["https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80", "https://images.unsplash.com/photo-1504307651254-35680f356f90?auto=format&fit=crop&w=800&q=80"],
@@ -1095,7 +1124,7 @@
                 desc: "Four acres along a river bend with room to phase cottages, a restaurant and amenities. NA permission in place."
             },
             {
-                id: 4, name: "[Land Name Placeholder D]", location: "Valsad", type: "Farmhouse", config: "Agricultural Land", area: "1 Acre",
+                id: 4, name: "[Land Name Placeholder D]", location: "Dapoli", type: "Farmhouse", config: "Agricultural Land", area: "1 Acre",
                 price: "₹ 78 Lakhs onwards", access: "Village road", seller: "[Owner D]", survey: "Gat No. XXX",
                 img: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80",
                 imgs: ["https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80", "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80"],
@@ -1106,23 +1135,24 @@
         // --- INIT DATA INJECTION ---
         document.getElementById('year').textContent = new Date().getFullYear();
         document.getElementById('c-phone').textContent = configData.phone;
-        document.getElementById('c-phone').href = `tel:${configData.phone}`;
+        document.getElementById('c-phone').href = `tel:+917021818620`;
         document.getElementById('c-email').textContent = configData.email;
         document.getElementById('c-email').href = `mailto:${configData.email}`;
-        document.getElementById('c-address').textContent = configData.address;
+        document.getElementById('c-address').innerHTML = 'Shop No. 6, Balaji Heights<br>Plot No. 7, Sec 31<br>Kamothe, Navi Mumbai<br>Pin Code 410209';
         document.getElementById('c-hours').textContent = configData.workingHours;
         
         document.getElementById('f-phone').textContent = configData.phone;
         document.getElementById('f-email').textContent = configData.email;
-        document.getElementById('f-address').textContent = configData.address;
+        document.getElementById('f-address').innerHTML = 'Shop No. 6, Balaji Heights, Plot No. 7, Sec 31, Kamothe, Navi Mumbai - 410209';
 
         document.getElementById('wa-float').href = `https://wa.me/${configData.whatsapp}`;
-        document.getElementById('call-float').href = `tel:${configData.phone}`;
-        document.getElementById('m-call').href = `tel:${configData.phone}`;
+        document.getElementById('call-float').href = `tel:+917021818620`;
+        document.getElementById('m-enquire').href = `mailto:${configData.email}`;
+        document.getElementById('m-call').href = `tel:+917021818620`;
         document.getElementById('m-wa').href = `https://wa.me/${configData.whatsapp}`;
 
         // Populate Location & Config Filters Dynamically
-        const uniqueLocs = [...new Set(propertiesData.map(p => p.location))];
+        const uniqueLocs = locationsData.map(l => l.name);
         const uniqueConfigs = [...new Set(propertiesData.map(p => p.config))];
         
         uniqueLocs.forEach(loc => {
