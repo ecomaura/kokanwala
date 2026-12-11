@@ -576,6 +576,7 @@
                                 <option value="Kolad">Kolad</option>
                                 <option value="Mangaon">Mangaon</option>
                                 <option value="Pali">Pali</option>
+                                <option value="Pen">Pen</option>
                                 <option value="Roha">Roha</option>
                                 <option value="Ratnagiri">Ratnagiri</option>
                                 <option value="Sindhudurg">Sindhudurg</option>
@@ -947,6 +948,7 @@
                                     <option value="Kolad">Kolad</option>
                                     <option value="Mangaon">Mangaon</option>
                                     <option value="Pali">Pali</option>
+                                <option value="Pen">Pen</option>
                                     <option value="Roha">Roha</option>
                                     <option value="Ratnagiri">Ratnagiri</option>
                                     <option value="Sindhudurg">Sindhudurg</option>
@@ -1098,42 +1100,14 @@
             { name: "Indapur", desc: "Farmhouse & Warehouse Land", img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80" },
             { name: "Kolad", desc: "Resort & Riverside Land", img: "https://images.unsplash.com/photo-1479839672679-a46483c0e7c8?auto=format&fit=crop&w=600&q=80" },
             { name: "Mangaon", desc: "Riverside Resort Land", img: "https://images.unsplash.com/photo-1504307651254-35680f356f90?auto=format&fit=crop&w=600&q=80" },
+            { name: "Pen", desc: "Farmhouse & Agricultural Land", img: "images/pen-6-guntha-agricultural-land.jpg" },
             { name: "Pali", desc: "Warehouse & Farmhouse Land", img: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=600&q=80" },
             { name: "Roha", desc: "Warehouse & Industrial Land", img: "https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=600&q=80" },
             { name: "Ratnagiri", desc: "Coastal Farmhouse Land", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" },
             { name: "Sindhudurg", desc: "Coastal Resort Land", img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80" }
         ];
 
-        const propertiesData = [
-            {
-                id: 1, name: "[Land Name Placeholder A]", location: "Alibag", type: "Farmhouse", config: "Agricultural Land", area: "1.5 Acres",
-                price: "₹ 1.85 Cr onwards", access: "Tar road, 200 m", seller: "[Owner A]", survey: "Gat No. XXX",
-                img: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80",
-                imgs: ["https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=800&q=80", "https://images.unsplash.com/photo-1600566753086-00f18efc2291?auto=format&fit=crop&w=800&q=80"],
-                desc: "Gently sloping agricultural plot with mature trees and a bore well. Suitable for a farmhouse and a small farm stay."
-            },
-            {
-                id: 2, name: "[Land Name Placeholder B]", location: "Kolad", type: "Warehouse", config: "NA Land", area: "1.2 Acres",
-                price: "₹ 4.2 Cr onwards", access: "Highway frontage, 40 ft", seller: "[Owner B]", survey: "Survey No. XXX",
-                img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80",
-                imgs: ["https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80", "https://images.unsplash.com/photo-1504307651254-35680f356f90?auto=format&fit=crop&w=800&q=80"],
-                desc: "Flat NA plot with highway frontage and space for truck turning. Zoned for industrial and storage use."
-            },
-            {
-                id: 3, name: "[Land Name Placeholder C]", location: "Mangaon", type: "Resort", config: "NA Land", area: "4 Acres",
-                price: "₹ 5.2 Cr onwards", access: "Tar road, 20 ft", seller: "[Owner C]", survey: "Survey No. XXX",
-                img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80",
-                imgs: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80", "https://images.unsplash.com/photo-1600573472591-ee6b68d14c68?auto=format&fit=crop&w=800&q=80"],
-                desc: "Four acres along a river bend with room to phase cottages, a restaurant and amenities. NA permission in place."
-            },
-            {
-                id: 4, name: "[Land Name Placeholder D]", location: "Dapoli", type: "Farmhouse", config: "Agricultural Land", area: "1 Acre",
-                price: "₹ 78 Lakhs onwards", access: "Village road", seller: "[Owner D]", survey: "Gat No. XXX",
-                img: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80",
-                imgs: ["https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80", "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80"],
-                desc: "Flat agricultural land with canal irrigation, good for mixed farming and a small farmhouse."
-            }
-        ];
+        let propertiesData = []; // loaded from properties.json (managed via admin.html)
 
         // --- INIT DATA INJECTION ---
         document.getElementById('year').textContent = new Date().getFullYear();
@@ -1155,15 +1129,14 @@
         document.getElementById('m-wa').href = `https://wa.me/${configData.whatsapp}`;
 
         // Populate Location & Config Filters Dynamically
-        const uniqueLocs = locationsData.map(l => l.name);
-        const uniqueConfigs = [...new Set(propertiesData.map(p => p.config))];
-        
-        uniqueLocs.forEach(loc => {
-            document.getElementById('filter-loc').innerHTML += `<option value="${loc}">${loc}</option>`;
-        });
-        uniqueConfigs.forEach(conf => {
-            document.getElementById('filter-config').innerHTML += `<option value="${conf}">${conf}</option>`;
-        });
+        function populateFilters() {
+            const locSel = document.getElementById('filter-loc');
+            const confSel = document.getElementById('filter-config');
+            locSel.innerHTML = '<option value="All">All Locations</option>';
+            confSel.innerHTML = '<option value="All">All Land Status</option>';
+            locationsData.map(l => l.name).forEach(loc => { locSel.innerHTML += `<option value="${loc}">${loc}</option>`; });
+            [...new Set(propertiesData.map(p => p.config))].forEach(conf => { confSel.innerHTML += `<option value="${conf}">${conf}</option>`; });
+        }
 
         // --- RENDER FUNCTIONS ---
         function createPropertyCard(p) {
@@ -1251,12 +1224,9 @@
                     </div>
                 </div>
                 
-                <div class="pd-gallery">
-                    <img src="${prop.img}" class="pd-main-img" alt="Main View">
-                    <div class="pd-side-imgs">
-                        <img src="${prop.imgs[0]}" alt="Land view">
-                        <img src="${prop.imgs[1]}" alt="Land view">
-                    </div>
+                <div class="pd-gallery" style="${(prop.imgs||[]).length ? '' : 'grid-template-columns:1fr;'}">
+                    <img src="${prop.img}" class="pd-main-img" alt="${prop.name}">
+                    ${(prop.imgs||[]).length ? `<div class="pd-side-imgs" style="${prop.imgs.length > 1 ? '' : 'grid-template-rows:1fr;'}">${prop.imgs.slice(0,2).map(u => `<img src="${u}" alt="${prop.name}">`).join('')}</div>` : ''}
                 </div>
 
                 <div class="pd-content-grid">
@@ -1413,7 +1383,16 @@ function quickType(t) {
         }
 
         // --- INITIALIZATION ---
-        window.addEventListener('DOMContentLoaded', () => {
+        window.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const res = await fetch('properties.json?v=' + Date.now(), { cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                propertiesData = await res.json();
+            } catch (err) {
+                console.error('Could not load properties.json', err);
+                propertiesData = [];
+            }
+            populateFilters();
             renderFeaturedProperties();
             renderLocations();
             router(); // init route

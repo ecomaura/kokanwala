@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kokanwala Admin | Manage Land Listings</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#14352A;--mango:#E8A317;--mango-h:#F2B52E;--leaf:#2F6B4A;--off:#F2F6EE;--char:#16221B;--gray:#5A6A60;--line:#DCE4D6;--red:#B3261E;--r:10px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Figtree',sans-serif;background:var(--off);color:var(--char);line-height:1.5}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;color:var(--forest)}
+header{background:var(--forest);color:#fff;padding:14px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header img{height:38px;background:#fff;border-radius:6px;padding:3px}
+header a{color:var(--mango);text-decoration:none;font-weight:600;font-size:.9rem}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 5% 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;margin-bottom:24px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.card h2{font-size:1.3rem;margin-bottom:6px}
+.muted{color:var(--gray);font-size:.88rem}
+label{display:block;font-weight:600;font-size:.85rem;margin:14px 0 5px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--mango);border-color:var(--mango)}
+textarea{min-height:100px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.btn{border:0;border-radius:8px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer;background:var(--mango);color:var(--forest);transition:.2s}
+.btn:hover{background:var(--mango-h)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.sec{background:#fff;border:1px solid var(--forest);color:var(--forest)}
+.btn.danger{background:#fff;border:1px solid var(--red);color:var(--red)}
+.btn.sm{padding:6px 12px;font-size:.82rem}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.status{padding:10px 14px;border-radius:8px;font-size:.9rem;margin-top:14px;display:none}
+.status.ok{display:block;background:#E5F3E8;color:#14532D}
+.status.err{display:block;background:#FDE8E7;color:var(--red)}
+.status.info{display:block;background:#FFF4D6;color:#6B4A00}
+.hidden{display:none!important}
+.previews{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.previews div{position:relative}
+.previews img{width:110px;height:80px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.previews span{position:absolute;top:4px;left:4px;background:var(--forest);color:#fff;font-size:.68rem;padding:1px 6px;border-radius:99px}
+.list-item{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.list-item:last-child{border-bottom:0}
+.list-item img{width:84px;height:62px;object-fit:cover;border-radius:6px;flex-shrink:0;background:var(--line)}
+.list-item .meta{flex:1;min-width:0}
+.list-item .meta strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.warn{background:#FFF4D6;border-left:4px solid var(--mango);padding:10px 14px;border-radius:6px;font-size:.85rem;margin-top:14px}
+</style>
+</head>
+<body>
+<header>
+  <div style="display:flex;align-items:center;gap:12px"><img src="logo.png" alt="Kokanwala"><strong>Admin Panel</strong></div>
+  <a href="index.html#properties" target="_blank">View website &rarr;</a>
+</header>
+
+<div class="wrap">
+
+  <!-- LOGIN -->
+  <section class="card" id="loginCard">
+    <h2>Connect with GitHub token</h2>
+    <p class="muted">Listings are saved by committing <code>properties.json</code> and images straight to the repo. The token is kept only in this browser tab (cleared when you close it) and is sent only to api.github.com.</p>
+    <div class="grid">
+      <div><label for="repo">Repository</label><input id="repo" value="ecomaura/kokanwala"></div>
+      <div><label for="branch">Branch</label><input id="branch" value="main"></div>
+    </div>
+    <label for="token">GitHub personal access token</label>
+    <input id="token" type="password" placeholder="github_pat_..." autocomplete="off">
+    <div class="warn">Use a <b>fine-grained token</b> limited to this one repository with <b>Contents: Read and write</b>. Never paste your token into the code or commit it.</div>
+    <div class="row"><button class="btn" id="connectBtn">Connect</button></div>
+    <div class="status" id="loginStatus"></div>
+  </section>
+
+  <!-- APP -->
+  <div id="app" class="hidden">
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+        <div><h2 id="formTitle">Add new property</h2><p class="muted" id="connInfo"></p></div>
+        <button class="btn sec sm" id="logoutBtn">Disconnect</button>
+      </div>
+
+      <form id="propForm" autocomplete="off">
+        <label for="name">Title *</label>
+        <input id="name" required placeholder="e.g. 6 Guntha Agricultural Land at Pen">
+        <div class="grid">
+          <div><label for="location">Location *</label>
+            <select id="location" required></select></div>
+          <div><label for="area">Area *</label><input id="area" required placeholder="e.g. 6 Guntha / 1.5 Acres"></div>
+          <div><label for="type">Property type *</label>
+            <select id="type"><option>Farmhouse</option><option>Warehouse</option><option>Resort</option><option>Residential</option><option>Commercial</option></select></div>
+          <div><label for="config">Land status *</label>
+            <select id="config"><option>Agricultural Land</option><option>NA Land</option></select></div>
+          <div><label for="price">Price</label><input id="price" placeholder="e.g. ₹ 25 Lakhs onwards"></div>
+          <div><label for="access">Road access</label><input id="access" placeholder="e.g. Tar road, 200 m"></div>
+          <div><label for="seller">Owner</label><input id="seller" placeholder="On request"></div>
+          <div><label for="survey">Survey / Gat No.</label><input id="survey" placeholder="On request"></div>
+        </div>
+        <label for="desc">Description *</label>
+        <textarea id="desc" required></textarea>
+
+        <label for="files">Photos <span class="muted" id="photoHint">(first photo is the main image; JPG/PNG, auto-resized)</span></label>
+        <input id="files" type="file" accept="image/*" multiple>
+        <div class="previews" id="previews"></div>
+
+        <div class="row">
+          <button class="btn" id="saveBtn" type="submit">Publish property</button>
+          <button class="btn sec" id="cancelEdit" type="button" style="display:none">Cancel edit</button>
+        </div>
+        <div class="status" id="saveStatus"></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Current listings <span class="muted" id="count"></span></h2>
+      <p class="muted">Changes go live on the website a minute or two after publishing (GitHub Pages rebuild).</p>
+      <div id="list"></div>
+    </section>
+  </div>
+</div>
+
+<script>
+const LOCATIONS=["Alibag","Dapoli","Indapur","Kolad","Mangaon","Pali","Pen","Roha","Ratnagiri","Sindhudurg"];
+const $=id=>document.getElementById(id);
+let cfg={repo:'',branch:'main',token:''};
+let props=[];            // current properties
+let editingId=null;      // id being edited
+let editingProp=null;
+let pending=[];          // {blob dataURL, name}
+
+/* ---------- helpers ---------- */
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,50)||'property';
+const b64utf8=s=>btoa(unescape(encodeURIComponent(s)));
+const utf8b64=b=>decodeURIComponent(escape(atob(b.replace(/\n/g,''))));
+function status(el,type,msg){el.className='status '+type;el.textContent=msg}
+function clearStatus(el){el.className='status';el.textContent=''}
+
+async function gh(path,opts={}){
+  const res=await fetch('https://api.github.com'+path,{
+    ...opts,
+    headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+cfg.token,'X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json',...(opts.headers||{})}
+  });
+  let data=null;try{data=await res.json()}catch(e){}
+  if(!res.ok){const e=new Error((data&&data.message)||('HTTP '+res.status));e.status=res.status;throw e}
+  return data;
+}
+const contentsUrl=p=>`/repos/${cfg.repo}/contents/${p.split('/').map(encodeURIComponent).join('/')}`;
+
+async function readJson(){
+  try{
+    const d=await gh(contentsUrl('properties.json')+'?ref='+encodeURIComponent(cfg.branch));
+    return {sha:d.sha,list:JSON.parse(utf8b64(d.content))};
+  }catch(e){ if(e.status===404) return {sha:null,list:[]}; throw e; }
+}
+async function putFile(path,contentB64,message,sha){
+  const body={message,content:contentB64,branch:cfg.branch};
+  if(sha) body.sha=sha;
+  return gh(contentsUrl(path),{method:'PUT',body:JSON.stringify(body)});
+}
+/* Read-modify-write properties.json with retry on conflict */
+async function updateJson(mutator,message){
+  for(let i=0;i<3;i++){
+    const {sha,list}=await readJson();
+    const next=mutator(list);
+    try{
+      await putFile('properties.json',b64utf8(JSON.stringify(next,null,2)+'\n'),message,sha);
+      props=next;return;
+    }catch(e){ if((e.status===409||e.status===422)&&i<2) continue; throw e; }
+  }
+}
+
+/* ---------- connect ---------- */
+async function connect(){
+  cfg.repo=$('repo').value.trim();cfg.branch=$('branch').value.trim()||'main';cfg.token=$('token').value.trim();
+  if(!cfg.repo||!cfg.token){status($('loginStatus'),'err','Enter repository and token.');return}
+  $('connectBtn').disabled=true;status($('loginStatus'),'info','Checking token...');
+  try{
+    const r=await gh('/repos/'+cfg.repo);
+    if(!r.permissions||!r.permissions.push) throw new Error('This token can read but not write to the repo. Give it Contents: Read and write.');
+    sessionStorage.setItem('kw_admin',JSON.stringify(cfg));
+    await showApp(r);
+  }catch(e){
+    status($('loginStatus'),'err',e.status===401?'Invalid or expired token.':e.status===404?'Repository not found, or the token has no access to it.':e.message);
+  }finally{$('connectBtn').disabled=false}
+}
+async function showApp(r){
+  $('loginCard').classList.add('hidden');$('app').classList.remove('hidden');
+  $('connInfo').textContent='Connected to '+cfg.repo+' ('+cfg.branch+')';
+  const {list}=await readJson();props=list;renderList();
+}
+function logout(){sessionStorage.removeItem('kw_admin');cfg.token='';$('token').value='';$('app').classList.add('hidden');$('loginCard').classList.remove('hidden');clearStatus($('loginStatus'))}
+
+/* ---------- list ---------- */
+function renderList(){
+  $('count').textContent='('+props.length+')';
+  $('list').innerHTML=props.length?props.map(p=>`
+    <div class="list-item">
+      <img src="${esc(p.img)}" alt="">
+      <div class="meta"><strong>${p.name}</strong><span class="muted">${p.location} &middot; ${p.area} &middot; ${p.config} &middot; ${p.price}</span></div>
+      <button class="btn sec sm" data-edit="${p.id}">Edit</button>
+      <button class="btn danger sm" data-del="${p.id}">Delete</button>
+    </div>`).join(''):'<p class="muted" style="margin-top:12px">No listings yet.</p>';
+}
+$('list').addEventListener('click',async e=>{
+  const ed=e.target.dataset.edit,del=e.target.dataset.del;
+  if(ed) startEdit(+ed);
+  if(del){
+    const p=props.find(x=>x.id==del);
+    if(!confirm('Delete "'+p.name.replace(/&amp;/g,'&')+'"? This removes it from the website.')) return;
+    e.target.disabled=true;
+    try{await updateJson(l=>l.filter(x=>x.id!=del),'Admin: remove property #'+del);renderList()}
+    catch(err){alert('Delete failed: '+err.message)}
+  }
+});
+
+/* ---------- form ---------- */
+$('location').innerHTML=LOCATIONS.map(l=>`<option>${l}</option>`).join('');
+const unesc=s=>String(s).replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&amp;/g,'&');
+const F=['name','location','area','type','config','price','access','seller','survey','desc'];
+
+function startEdit(id){
+  editingProp=props.find(p=>p.id==id);editingId=id;
+  F.forEach(k=>{$(k).value=unesc(editingProp[k]||'')});
+  pending=[];$('files').value='';
+  $('previews').innerHTML=[editingProp.img,...(editingProp.imgs||[])].map((u,i)=>`<div><img src="${esc(u)}"><span>${i?i+1:'Main'}</span></div>`).join('');
+  $('photoHint').textContent='(leave empty to keep current photos; choosing new ones replaces them)';
+  $('formTitle').textContent='Edit property #'+id;$('saveBtn').textContent='Save changes';
+  $('cancelEdit').style.display='inline-block';window.scrollTo({top:0,behavior:'smooth'});
+}
+function resetForm(){
+  editingId=editingProp=null;pending=[];$('propForm').reset();$('previews').innerHTML='';
+  $('photoHint').textContent='(first photo is the main image; JPG/PNG, auto-resized)';
+  $('formTitle').textContent='Add new property';$('saveBtn').textContent='Publish property';$('cancelEdit').style.display='none';
+}
+$('cancelEdit').onclick=()=>{resetForm();clearStatus($('saveStatus'))};
+
+function resizeImage(file,max=1600){
+  return new Promise((res,rej)=>{
+    const img=new Image(),u=URL.createObjectURL(file);
+    img.onload=()=>{
+      const k=Math.min(1,max/Math.max(img.width,img.height));
+      const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.85));
+    };
+    img.onerror=()=>rej(new Error('Could not read image '+file.name));img.src=u;
+  });
+}
+$('files').addEventListener('change',async e=>{
+  pending=[];$('previews').innerHTML='';
+  for(const f of e.target.files){
+    try{const d=await resizeImage(f);pending.push(d)}catch(err){status($('saveStatus'),'err',err.message)}
+  }
+  $('previews').innerHTML=pending.map((d,i)=>`<div><img src="${d}"><span>${i?i+1:'Main'}</span></div>`).join('');
+});
+
+$('propForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!editingId&&!pending.length){status($('saveStatus'),'err','Please add at least one photo.');return}
+  $('saveBtn').disabled=true;
+  try{
+    const val=k=>esc($(k).value.trim());
+    let imgPaths=null;
+    if(pending.length){
+      imgPaths=[];const stamp=Date.now().toString(36);const base=slug($('name').value);
+      for(let i=0;i<pending.length;i++){
+        status($('saveStatus'),'info',`Uploading photo ${i+1} of ${pending.length}...`);
+        const path=`images/${base}-${stamp}-${i+1}.jpg`;
+        await putFile(path,pending[i].split(',')[1],'Admin: add photo '+path);
+        imgPaths.push(path);
+      }
+    }
+    status($('saveStatus'),'info','Publishing listing...');
+    const fields={};F.forEach(k=>fields[k]=val(k)||(k==='price'?'Price on request':(['seller','survey'].includes(k)?'On request':(k==='access'?'On request':''))));
+    let savedName;
+    await updateJson(list=>{
+      if(editingId){
+        return list.map(p=>p.id==editingId?{...p,...fields,...(imgPaths?{img:imgPaths[0],imgs:imgPaths.slice(1)}:{})}:p);
+      }
+      const id=list.reduce((m,p)=>Math.max(m,+p.id||0),0)+1;
+      return [{id,...fields,img:imgPaths[0],imgs:imgPaths.slice(1)},...list];
+    },(editingId?'Admin: update property #'+editingId:'Admin: add property "'+$('name').value.trim()+'"'));
+    renderList();
+    status($('saveStatus'),'ok',(editingId?'Saved.':'Published.')+' The website updates in about a minute.');
+    resetForm();
+  }catch(err){
+    status($('saveStatus'),'err','Failed: '+err.message+(err.status===403||err.status===404?' (check the token has Contents: Read and write on this repo)':''));
+  }finally{$('saveBtn').disabled=false}
+});
+
+$('connectBtn').onclick=connect;$('logoutBtn').onclick=logout;
+$('token').addEventListener('keydown',e=>{if(e.key==='Enter')connect()});
+
+/* resume session within the same tab */
+try{const s=JSON.parse(sessionStorage.getItem('kw_admin')||'null');
+  if(s&&s.token){cfg=s;$('repo').value=s.repo;$('branch').value=s.branch;$('token').value=s.token;connect()}}catch(e){}
+</script>
+</body>
+</html>
